@@ -1,0 +1,32 @@
+# Binaries
+br-net
+br-net-*
+*.exe
+
+# Config files with secrets
+br-net.yaml
+v2ray.json
+*.json
+!configs/*.example.json
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+test_*.go
+coverage.out
+
+# Build
+dist/
+release/

@@ -1,0 +1,110 @@
+# BR-NET Configuration Example
+# Copy this file to br-net.yaml and customize
+
+server:
+  http_proxy: ":8080"      # HTTP proxy address
+  socks5_proxy: ":1080"    # SOCKS5 proxy address
+  gateway: ":2090"         # Chain gateway address
+  api: ":9090"             # API/Dashboard address
+
+v2ray:
+  # Option 1: Use a V2Ray/Xray config file
+  config_file: "./v2ray.json"
+
+  # Option 2: Use subscription URL (uncomment to use)
+  # subscription: "https://your-subscription-url.com/sub"
+  # auto_update: true
+  # update_interval: "6h"
+
+  # Option 3: Multiple servers (uncomment to use)
+  # servers:
+  #   - name: "Server 1 - Fast"
+  #     config: "./servers/server1.json"
+  #     priority: 1
+  #     enabled: true
+  #   - name: "Server 2 - Backup"
+  #     config: "./servers/server2.json"
+  #     priority: 2
+  #     enabled: true
+
+routing:
+  # Domains/IPs to access directly (no proxy)
+  direct:
+    - "localhost"
+    - "127.*"
+    - "10.*"
+    - "172.16.*"
+    - "172.17.*"
+    - "172.18.*"
+    - "172.19.*"
+    - "172.20.*"
+    - "172.21.*"
+    - "172.22.*"
+    - "172.23.*"
+    - "172.24.*"
+    - "172.25.*"
+    - "172.26.*"
+    - "172.27.*"
+    - "172.28.*"
+    - "172.29.*"
+    - "172.30.*"
+    - "172.31.*"
+    - "192.168.*"
+    - "*.local"
+    - "*.lan"
+    # Add your local/regional domains here
+    # - "*.ir"
+    # - "*.example.local"
+
+  # Domains to always proxy (even if default is direct)
+  proxy:
+    - "*.google.com"
+    - "*.googleapis.com"
+    - "*.gstatic.com"
+    - "*.youtube.com"
+    - "*.ytimg.com"
+    - "*.github.com"
+    - "*.githubusercontent.com"
+    - "*.docker.io"
+    - "*.docker.com"
+    - "registry-1.docker.io"
+    - "*.cloudflare.com"
+    - "*.openai.com"
+    - "*.anthropic.com"
+
+  # Domains to block
+  block:
+    # - "ads.example.com"
+    # - "*.tracking.com"
+
+  # Default action: proxy | direct | block
+  default: "proxy"
+
+dns:
+  upstream: "8.8.8.8:53"
+  use_proxy: true          # Route DNS through proxy
+  # Custom hosts
+  hosts: {}
+    # example.com: "1.2.3.4"
+
+features:
+  dashboard: true          # Enable web dashboard
+  pac_file: true           # Enable PAC file generation
+  speed_test: true         # Enable speed test feature
+  health_check: true       # Enable health checking
+  health_interval: "30s"   # Health check interval
+  traffic_stats: true      # Enable traffic statistics
+  cache: false             # Enable response caching
+  cache_ttl: "5m"          # Cache TTL
+
+logging:
+  level: "info"            # debug, info, warn, error
+  file: ""                 # Log file path (empty = stdout only)
+  access_log: true         # Log access requests
+  max_size: 100            # Max log file size in MB
+  max_age: 7               # Max log file age in days
+
+auth:
+  enabled: false           # Enable proxy authentication
+  username: "admin"
+  password: "changeme"
